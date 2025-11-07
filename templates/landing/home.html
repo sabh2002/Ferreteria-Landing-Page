@@ -1,0 +1,120 @@
+{% extends 'landing/base.html' %}
+{% load static %}
+{% block content %}
+<section id="hero" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h2>Innovación que cultiva el futuro.</h2>
+      <p class="lead">Combinamos generaciones de experiencia con agricultura de precisión para ofrecer productos sostenibles y servicios que elevan la productividad.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contacto">Contacta a un asesor</a>
+        <a class="btn btn-outline" href="#productos">Ver productos destacados</a>
+      </div>
+      <div class="trust">
+        <span>Certificados • 30+ años • Asesoría personalizada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="valores" class="section values">
+  <div class="container">
+    <h3>¿Por qué elegirnos?</h3>
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h4>Sostenibilidad</h4>
+        <p>Prácticas que respetan la tierra y preservan recursos para las próximas generaciones.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✔️</div>
+        <h4>Calidad Certificada</h4>
+        <p>De nuestro campo a tu mesa, con trazabilidad y controles rigurosos.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚜</div>
+        <h4>Tecnología de Punta</h4>
+        <p>Monitoreo por drones, sensores y recomendaciones basadas en datos.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👩‍🌾</div>
+        <h4>Tradición y Experiencia</h4>
+        <p>Generaciones de conocimiento aplicadas con prácticas modernas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="productos" class="section products">
+  <div class="container">
+    <h3>Productos y servicios</h3>
+    <div class="grid-3">
+      <div class="prod-card">
+        <img src="{% static 'landing/images/ganado.jpg' %}" alt="Ganado de alta genética">
+        <h4>Ganado de alta genética</h4>
+        <p>Animales seleccionados para rendimiento y salud óptima.</p>
+        <a class="btn btn-outline" href="#contacto">Solicitar cotización</a>
+      </div>
+      <div class="prod-card">
+        <img src="{% static 'landing/images/cultivos.jpg' %}" alt="Cultivos orgánicos">
+        <h4>Cultivos orgánicos</h4>
+        <p>Hortalizas y granos certificados, producidos responsablemente.</p>
+        <a class="btn btn-outline" href="#contacto">Ver especificaciones</a>
+      </div>
+      <div class="prod-card">
+        <img src="{% static 'landing/images/asesoria.jpg' %}" alt="Asesoría técnica">
+        <h4>Asesoría técnica</h4>
+        <p>Planes agronómicos con análisis de suelo y monitoreo continuo.</p>
+        <a class="btn btn-outline" href="#contacto">Contactar asesor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <div class="container two-col">
+    <div class="about-img">
+      <img src="{% static 'landing/images/finca.jpg' %}" alt="Nuestra finca">
+    </div>
+    <div class="about-txt">
+      <h3>Nuestra historia</h3>
+      <p>Fundada en 1992 por la familia Morales, Agropecuaria Tierra Fértil nació del sueño de honrar la tierra y trabajar por la comunidad. Hoy combinamos ese legado con tecnología de precisión para ofrecer productos trazables y soluciones que aumentan la productividad respetando el entorno.</p>
+      <p><strong>Misión:</strong> Producir alimentos de alta calidad mediante prácticas sostenibles y soporte técnico cercano.</p>
+      <p><strong>Visión:</strong> Ser referencia regional en producción responsable y soluciones agronómicas basadas en datos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios" class="section testimonials">
+  <div class="container">
+    <h3>Lo que dicen nuestros clientes</h3>
+    <div class="grid-3">
+      <blockquote class="testi">“Con su asesoría aumentamos un 18% el rendimiento y reducimos el uso de agua.” <cite>— Martín R., productor de maíz</cite></blockquote>
+      <blockquote class="testi">“La trazabilidad nos permitió conseguir un mejor precio en exportación.” <cite>— Laura G., distribuidora</cite></blockquote>
+      <blockquote class="testi">“Calidad y trato humano: recomendados.” <cite>— Cooperativa El Campo</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="section contact">
+  <div class="container">
+    <h3>¿Listo para llevar tu producción al siguiente nivel?</h3>
+    <p>Déjanos tus datos y uno de nuestros asesores expertos se pondrá en contacto contigo.</p>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="msg">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="form-wrap">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Enviar consulta</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
